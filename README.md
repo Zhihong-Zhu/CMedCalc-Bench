@@ -186,6 +186,24 @@ python evaluate.py \
   --out outputs/eval_results.json
 ```
 
+The prediction file is a JSON list of objects with an integer `id`, a `split`
+name, and a string `prediction`. IDs are scoped to their split. Omit `--split`
+to evaluate all four splits; predictions from other known splits are ignored
+when a subset is selected.
+
+The output JSON includes `summary` (overall and per-split/per-calculator
+accuracy, counts, and dataset coverage) and `results` (per-example scores).
+Accuracy is calculated on submitted predictions only; partial submissions are
+reported separately and must not be interpreted as full-benchmark scores.
+The evaluator uses the matching rules implemented in `src/metrics.py`.
+
+Run the included smoke-test demo (20 gold-derived predictions per split):
+
+```bash
+bash scripts/run_eval_demo.sh
+python3 -m unittest discover -s tests -v
+```
+
 Prompt styles supported by `src/prompts.py`: `direct`, `zero_shot_cot`, `one_shot_cot`, `one_shot_unanswerable`.
 
 ## 📁 Repository Structure
@@ -203,6 +221,8 @@ CMedCalc-Bench/
 │   ├── data_utils.py
 │   ├── metrics.py
 │   └── prompts.py
+├── tests/
+│   └── test_evaluate.py        # evaluator regression tests
 ├── scripts/
 │   ├── make_demo_predictions.py
 │   └── run_eval_demo.sh
